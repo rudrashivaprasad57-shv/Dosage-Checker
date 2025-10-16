@@ -1,0 +1,5 @@
+{
+  "name": "Patient Safe Dosage Checker",
+  "description": "An application that helps users check if their medication dosage is safe based on their personal health information. It provides a safety analysis, risk assessment, and suggests alternatives if needed, leveraging the Gemini API for intelligent health insights.",
+  "requestFramePermissions": []
+}
