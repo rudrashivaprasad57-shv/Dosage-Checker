@@ -1,15 +1,3 @@
-
-export interface UserInput {
-  age: string;
-  weight: string;
-  gender: 'male' | 'female' | 'other' | '';
-  conditions: string;
-  allergies: string;
-  medications: string;
-  drugToCheck: string;
-  dosage: string;
-}
-
 export enum RiskLevel {
   SAFE = 'Safe',
   LOW_RISK = 'Low Risk',
@@ -22,6 +10,11 @@ export interface DosageReport {
   isSafe: boolean;
   riskLevel: RiskLevel;
   assessment: string;
+  potentialInteractions: string;
   recommendations: string;
   alternatives: string[];
+  sources: {
+    uri: string;
+    title: string;
+  }[];
 }

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { UserInput, DosageReport } from './types';
+import { DosageReport } from './types';
 import { generateDosageReport } from './services/geminiService';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -8,22 +8,17 @@ import DosageReportDisplay from './components/DosageReportDisplay';
 import LoadingSpinner from './components/LoadingSpinner';
 
 function App() {
-  const [userInput, setUserInput] = useState<UserInput>({
-    age: '',
-    weight: '',
-    gender: '',
-    conditions: '',
-    allergies: '',
-    medications: '',
-    drugToCheck: '',
-    dosage: '',
-  });
+  const [userInput, setUserInput] = useState<string>('');
   const [report, setReport] = useState<DosageReport | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!userInput.trim()) {
+      setError("Please describe the patient's situation and the medication to check.");
+      return;
+    }
     setIsLoading(true);
     setError(null);
     setReport(null);
@@ -33,7 +28,7 @@ function App() {
       setReport(generatedReport);
     } catch (err) {
       console.error(err);
-      setError('An error occurred while generating the report. Please check your API key and try again.');
+      setError('An error occurred while generating the report. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -56,7 +51,7 @@ function App() {
             </p>
           </div>
 
-          <div className="glass-card p-6 md:p-8 rounded-2xl shadow-2xl">
+          <div className="glass-card p-6 md:p-8 rounded-2xl shadow-2xl print:hidden">
             <DosageForm
               userInput={userInput}
               setUserInput={setUserInput}
@@ -66,7 +61,7 @@ function App() {
           </div>
 
           {isLoading && <LoadingSpinner />}
-          {error && (
+          {error && !isLoading && (
             <div className="mt-8 text-center p-4 bg-red-100 text-red-700 rounded-lg shadow-lg">
               {error}
             </div>

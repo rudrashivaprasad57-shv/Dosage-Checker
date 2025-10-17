@@ -2,7 +2,7 @@ import React from 'react';
 
 const Header: React.FC = () => {
   return (
-    <header className="bg-transparent">
+    <header className="bg-transparent print:hidden">
       <div className="container mx-auto px-4 py-4 border-b border-white/30">
         <div className="flex items-center space-x-3">
           <svg className="h-8 w-8 text-emerald-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
